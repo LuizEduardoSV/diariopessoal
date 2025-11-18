@@ -51,3 +51,9 @@ export const Fonts = Platform.select({
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+// Configurações do Supabase - lê variáveis de ambiente do app.json
+export const AppConfig = {
+  supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL ?? '', // URL do projeto Supabase
+  supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '', // Chave pública anônima do Supabase
+};

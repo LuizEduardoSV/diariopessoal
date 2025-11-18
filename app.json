@@ -9,7 +9,12 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Precisamos de acesso à sua galeria para anexar imagens às entradas do diário.",
+        "NSCameraUsageDescription": "Precisamos de acesso à câmera para tirar fotos para as entradas.",
+        "NSMicrophoneUsageDescription": "Precisamos do microfone se você gravar áudios."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +24,14 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "output": "static",
@@ -38,11 +50,23 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Precisamos de acesso à sua galeria para anexar imagens às entradas do diário.",
+          "cameraPermission": "Precisamos de acesso à câmera para tirar fotos para as entradas.",
+          "microphonePermission": "Precisamos do microfone se você gravar áudios."
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "EXPO_PUBLIC_SUPABASE_URL": "https://xpaktfobspmqchpgfboh.supabase.co",
+      "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwYWt0Zm9ic3BtcWNocGdmYm9oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3Mzg0OTksImV4cCI6MjA3NDMxNDQ5OX0.ufj-tlSmEsaRrV0kJ_MVRvkx661RC1b18MLu42thklA"
     }
   }
 }
